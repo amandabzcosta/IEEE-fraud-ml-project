@@ -1,4 +1,4 @@
-# IEEE-CIS Fraud Detection: Advanced ensemble pipeline
+# IEEE-CIS Fraud Detection:  Ensemble pipeline
 
 An end-to-end Machine Learning pipeline developed to detect fraudulent credit card transactions in the IEEE-CIS Fraud Detection dataset. This project focuses heavily on advanced feature engineering, memory optimization, and a robust ensemble architecture designed to balance high fraud recall with minimal customer friction (low false positives).
 
@@ -7,21 +7,21 @@ Fraud prevention is a highly imbalanced classification problem. The primary goal
 
 ---
 
-## Architecture & Feature Engineering
+## Architecture & feature engineering
 
 The core success of this model lies not just in the algorithms, but in extracting the hidden "fingerprints" of fraudulent behavior through data transformation.
 
-### 1. Time & Value Extraction
+### 1. Time & value extraction
 * **The "Cents" Trick:** Extracted the decimal values of `TransactionAmt`. Legitimate transactions often include taxes and exact cart totals (e.g., $45.23), while fraudsters manually testing limits often use round numbers (e.g., $50.00).
 * **The Clock:** Translated `TransactionDT` into `Hour_of_Day` and `Day_of_Week` to capture nocturnal attacks while preventing time-based data leakage.
 
-### 2. Dimensionality Reduction & Feature Selection
+### 2. Dimensionality reduction & feature selection
 * **Toxic Column Elimination:** Conducted time-consistency checks to remove specific columns (e.g., the `V322-V339` block) that performed well in the present but failed to generalize in the future, effectively preventing overfitting on the blind test sets.
 * **PCA on V-Columns:** Applied Principal Component Analysis (PCA) retaining 90% of the variance on hundreds of highly correlated V-columns to compress the dataset and speed up training without losing critical information.
 
 ---
 
-## Data Preprocessing
+## Data preprocessing
 
 * **Memory Optimization:** Custom downcasting script to reduce dataset memory footprint by over 50%.
 * **Encoding:** * `TargetEncoder` for high-cardinality categorical features.
@@ -30,7 +30,7 @@ The core success of this model lies not just in the algorithms, but in extractin
 
 ---
 
-## Modeling Strategy: The Triumvirate Ensemble
+## Modeling strategy: The triumvirate ensemble
 
 Traditional SMOTE was abandoned due to its tendency to distort engineered features (like synthetic fractional hours or cents). Instead, class imbalance was handled natively by the algorithms using specific penalty weights (`scale_pos_weight`, `balanced`).
 
@@ -42,7 +42,7 @@ The final architecture is a **Soft Voting Ensemble** comprising three elite grad
 
 ---
 
-## Results & Performance
+## Results & performance
 
 * **Evaluation Metric:** ROC-AUC
 * **Threshold Calibration:** Maximized F1-Score to find the optimal business threshold, successfully reducing False Positives by over 90% while maintaining a high Recall rate.
@@ -50,7 +50,7 @@ The final architecture is a **Soft Voting Ensemble** comprising three elite grad
 
 ---
 
-## How to Run
+## How to run
 
 1. **EDA & Preprocessing:** Run `EDA.ipynb` to clean the data, apply PCA, engineer features, and export the `.parquet` files and `.pkl` transformers.
 2. **Model Training:** Run `model.ipynb` to train the XGBoost, LightGBM, and CatBoost models, and build the Voting Classifier.
@@ -58,4 +58,4 @@ The final architecture is a **Soft Voting Ensemble** comprising three elite grad
 
 ---
 
-**Author:** Amanda Bezerra Da Costa
+**Author:** Amanda Costa

@@ -216,3 +216,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+data/
+
+# Arquivos de Dados (Caso algum acabe caindo fora da pasta data)
+*.csv
+*.parquet
+
+# Modelos exportados e serializados
+*.pkl
+*.joblib
+
+# Jupyter Notebook e Python cache
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
